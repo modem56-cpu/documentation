@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold">Dashboard</h4>
+
+<!-- Stats row -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="text-muted small">Total Meetings</div>
+      <div class="stat-val text-primary">{{ total_meetings }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="text-muted small">Configured Accounts</div>
+      <div class="stat-val text-success">{{ total_accounts }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card p-3">
+      <div class="text-muted small">Recent Runs</div>
+      <div class="stat-val text-secondary">{{ recent_runs|length }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent runs -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <strong>Recent Sync Runs</strong>
+    <a href="{{ url_for('sync_view') }}" class="btn btn-sm btn-primary">Run Sync</a>
+  </div>
+  <div class="card-body p-0">
+    {% if recent_runs %}
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Run ID</th><th>Started</th><th>Status</th>
+          <th>Meetings</th><th>Errors</th><th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in recent_runs %}
+        <tr>
+          <td>{{ run.id }}</td>
+          <td class="text-muted small">{{ run.started_at[:19].replace('T',' ') if run.started_at else '—' }}</td>
+          <td>
+            <span class="badge badge-{{ run.status }}">{{ run.status|upper }}</span>
+          </td>
+          <td>{{ run.total_meetings }}</td>
+          <td class="{{ 'text-danger fw-bold' if run.total_errors else '' }}">{{ run.total_errors }}</td>
+          <td>
+            {% if run.report_path %}
+              <a href="{{ url_for('reports_view') }}" class="small">view</a>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="p-4 text-muted text-center">No sync runs yet. <a href="{{ url_for('sync_view') }}">Run a sync</a>.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

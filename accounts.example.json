@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Account One",
+    "email": "user1@company.com",
+    "api_key": "your-fathom-api-key-here"
+  },
+  {
+    "name": "Account Two",
+    "email": "user2@company.com",
+    "api_key": "another-fathom-api-key-here"
+  }
+]

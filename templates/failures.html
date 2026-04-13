@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Failures{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold">Sync Failures</h4>
+
+{% if failures %}
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Run ID</th><th>Account</th><th>Status</th>
+          <th>Imported</th><th>Errors</th><th>Started</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in failures %}
+        <tr class="table-danger">
+          <td>{{ f.run_id }}</td>
+          <td>{{ f.account_email }}</td>
+          <td><span class="badge badge-failed">{{ f.status|upper }}</span></td>
+          <td>{{ f.meetings_imported }}</td>
+          <td class="fw-bold text-danger">{{ f.errors }}</td>
+          <td class="text-muted small">{{ f.started_at[:19].replace('T',' ') if f.started_at else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="card-body text-muted text-center py-5">
+    No failures recorded.
+  </div>
+</div>
+{% endif %}
+{% endblock %}

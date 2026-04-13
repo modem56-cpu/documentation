@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Accounts</h4>
+  <a href="{{ url_for('account_new') }}" class="btn btn-primary btn-sm">+ Add Account</a>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    {% if accounts %}
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Email</th><th>Display Name</th><th>API Key</th>
+          <th>Auto Keygen</th><th>Meetings</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for acct in accounts %}
+        <tr>
+          <td>{{ acct.email }}</td>
+          <td>{{ acct.display_name or '—' }}</td>
+          <td>
+            {% if acct.api_key %}
+              <code class="text-muted small">{{ acct.api_key[:12] }}...</code>
+            {% else %}
+              <span class="text-danger small">not set</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if acct.auto_generate_key %}
+              <span class="badge bg-info">enabled</span>
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ acct.meeting_count }}</td>
+          <td>
+            <a href="{{ url_for('account_edit', email=acct.email) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="p-4 text-muted text-center">
+      No accounts configured. <a href="{{ url_for('account_new') }}">Add one</a>.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold">Sync Reports</h4>
+
+{% if reports %}
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Report</th><th>Modified</th><th>Size</th><th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td class="font-monospace small">{{ r.name }}</td>
+          <td class="text-muted small">{{ r.modified[:19].replace('T',' ') if r.modified else '—' }}</td>
+          <td class="text-muted small">{{ (r.size // 1024) }}KB</td>
+          <td>
+            <a href="{{ r.url }}" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="card-body text-muted text-center py-5">
+    No reports found. <a href="{{ url_for('sync_view') }}">Run a sync</a> to generate one.
+  </div>
+</div>
+{% endif %}
+{% endblock %}

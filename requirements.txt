@@ -1,0 +1,7 @@
+fathom-python>=0.0.37
+python-dotenv>=1.0.0
+playwright>=1.40
+pyvirtualdisplay
+flask>=3.0
+requests>=2.31
+cryptography>=42.0

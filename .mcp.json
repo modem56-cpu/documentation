@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "code-index": {
+      "command": "py",
+      "args": ["C:\\cimcp\\launch.py"],
+      "env": {
+        "CODE_INDEX_REPO_ID": "fathom-sync",
+        "CODE_INDEX_CONFIG": "C:\\cimcp\\config\\fathom-sync.yml"
+      }
+    }
+  }
+}

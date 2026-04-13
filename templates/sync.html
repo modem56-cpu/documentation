@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Run Sync{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold">Run Sync Pipeline</h4>
+
+{% if ran %}
+  <div class="alert {{ 'alert-success' if success else 'alert-danger' }} mb-4">
+    Sync {{ 'completed successfully' if success else 'finished with errors' }}.
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">Output</div>
+    <div class="card-body p-0">
+      <pre class="output rounded-0">{{ output }}</pre>
+    </div>
+  </div>
+  <a href="{{ url_for('sync_view') }}" class="btn btn-outline-secondary">Run Again</a>
+  <a href="{{ url_for('reports_view') }}" class="btn btn-outline-primary ms-2">View Reports</a>
+
+{% else %}
+<div class="card" style="max-width:520px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Account (optional)</label>
+        <select name="account" class="form-select">
+          <option value="">All accounts</option>
+          {% if accounts %}
+            {% for acct in accounts %}
+            <option value="{{ acct.email }}">{{ acct.display_name or acct.email }} ({{ acct.email }})</option>
+            {% endfor %}
+          {% endif %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <div class="fw-semibold mb-2">Options</div>
+        <div class="form-check">
+          <input type="checkbox" name="full" id="full" class="form-check-input">
+          <label class="form-check-label" for="full">Full sync (ignore last_synced_at)</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" name="sync_only" id="sync_only" class="form-check-input">
+          <label class="form-check-label" for="sync_only">Sync only (skip video download + Neo4j)</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" name="no_video" id="no_video" class="form-check-input">
+          <label class="form-check-label" for="no_video">Skip video download</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" name="no_neo4j" id="no_neo4j" class="form-check-input">
+          <label class="form-check-label" for="no_neo4j">Skip Neo4j ingestion</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        Run Sync
+      </button>
+      <div class="form-text mt-2">This runs synchronously and may take several minutes.</div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

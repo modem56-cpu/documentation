@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Account{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+  <a href="{{ url_for('accounts') }}" class="text-muted me-3">&larr; Accounts</a>
+  <h4 class="fw-bold mb-0">{{ action }} Account</h4>
+</div>
+
+<div class="card" style="max-width:560px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+        <input type="email" name="email" class="form-control"
+               value="{{ account.email if account else '' }}"
+               {{ 'readonly' if account else '' }} required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Display Name</label>
+        <input type="text" name="display_name" class="form-control"
+               value="{{ account.display_name if account else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">API Key</label>
+        <input type="text" name="api_key" class="form-control font-monospace"
+               placeholder="{{ '(leave blank to keep existing)' if account else 'fathom-api-key' }}">
+        <div class="form-text">Leave blank to keep existing key when editing.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Fathom Password</label>
+        <input type="password" name="password" class="form-control"
+               placeholder="{{ '(leave blank to keep existing)' if account else '' }}">
+        <div class="form-text">Used for browser-based API key generation only.</div>
+      </div>
+      <div class="mb-4">
+        <div class="form-check">
+          <input type="checkbox" name="auto_generate_key" class="form-check-input" id="autoKey"
+                 {{ 'checked' if account and account.auto_generate_key else '' }}>
+          <label class="form-check-label" for="autoKey">
+            Auto-generate API key via browser
+          </label>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{{ url_for('accounts') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

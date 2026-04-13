@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Neo4j Ingestion{% endblock %}
+
+{% block content %}
+<h4 class="mb-4">Neo4j Ingestion</h4>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="card stat-card text-center p-3">
+      <div class="stat-val text-primary">{{ stats.total_with_transcript }}</div>
+      <div class="text-muted small">Meetings with transcript</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card stat-card text-center p-3">
+      <div class="stat-val text-success">{{ stats.ingested }}</div>
+      <div class="text-muted small">Ingested into Neo4j</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card stat-card text-center p-3">
+      <div class="stat-val {% if stats.pending > 0 %}text-warning{% else %}text-secondary{% endif %}">
+        {{ stats.pending }}
+      </div>
+      <div class="text-muted small">Pending ingestion</div>
+    </div>
+  </div>
+</div>
+
+{% if stats.last_ingested_at %}
+<p class="text-muted small mb-4">Last ingested: {{ stats.last_ingested_at }}</p>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h6 class="card-title">Run Ingestion</h6>
+    <form method="post" action="{{ url_for('neo4j_run') }}">
+      <div class="d-flex align-items-center gap-3">
+        <button type="submit" name="mode" value="incremental" class="btn btn-primary">
+          Run Incremental
+          <span class="badge bg-light text-dark ms-1">{{ stats.pending }} pending</span>
+        </button>
+        <button type="submit" name="full" value="1" class="btn btn-outline-secondary"
+                onclick="return confirm('Re-ingest all {{ stats.total_with_transcript }} meetings? This will regenerate all embeddings and may take a long time.')">
+          Full Re-ingest
+        </button>
+      </div>
+      <div class="form-text mt-2">
+        Incremental processes only meetings not yet ingested.
+        Full re-ingest reprocesses everything (regenerates all embeddings).
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if ran %}
+<div class="card">
+  <div class="card-body">
+    <h6 class="card-title d-flex align-items-center gap-2">
+      Ingestion Output
+      {% if success %}
+        <span class="badge bg-success">Complete</span>
+      {% else %}
+        <span class="badge bg-danger">Failed</span>
+      {% endif %}
+    </h6>
+    <pre class="output">{{ output }}</pre>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

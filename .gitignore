@@ -1,0 +1,55 @@
+# Secrets and credentials
+.env
+.env.local
+accounts.json
+accounts.json.enc
+*.csv
+.credentials/
+
+# Database files
+*.db
+*.sqlite
+
+# Python build
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+
+# Personal Claude settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Run-once script state (local operational data)
+scripts/run-once/*.completed
+scripts/run-once/*.cancelled
+scripts/_archive/
+
+# Login credentials CSV (real file — never commit)
+scripts/run-once/fathom-logins.csv
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test artifacts (local test runs only)
+test-output/
+.venv-test/
+nul
+login-page.png
+
+# Browser session state (auth cookies — never commit)
+.sessions/
+
+# Claude session outputs (not project config)
+.claude/docs/
+.claude/task/
